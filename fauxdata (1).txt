@@ -1,0 +1,204 @@
+SQL faux data
+customer:
+INSERT INTO customer VALUES ('jsun39@hawk.iit.edu','Chandler');
+INSERT INTO customer VALUES ('prattita@hawk.iit.edu','Paolo');
+INSERT INTO customer VALUES ('ynguyen@hawk.iit.edu','Yen');
+
+addresses:
+INSERT INTO addresses VALUES ('ynguyen@hawk.iit.edu','3230 S Wells St','60616','USA','IL','Chicago');
+INSERT INTO addresses VALUES ('jsun39@hawk.iit.edu','3230 S Wells St','60616','USA','IL','Chicago');
+INSERT INTO addresses VALUES ('prattita@hawk.iit.edu','3366 Michigan Ave','60616','USA','IL','Chicago');
+INSERT INTO addresses VALUES ('prattita@hawk.iit.edu','3353 S State Street','60616','USA','IL','Chicago');
+INSERT INTO addresses VALUES ('ynguyen@hawk.iit.edu','3201 S State Street','60616','USA','IL','Chicago');
+INSERT INTO addresses VALUES ('jsun39@hawk.iit.edu','3201 S State Street','60616','USA','IL','Chicago');
+INSERT INTO addresses VALUES ('prattita@hawk.iit.edu','3201 S State Street','60616','USA','IL','Chicago');
+
+payment: 
+INSERT INTO payment VALUES ('2222','2021-10-05','MC','3230 S Wells St',60616,'USA','IL','Chicago','ynguyen@hawk.iit.edu');
+INSERT INTO payment VALUES ('1111','2019-10-05','VISA','3366 Michigan Ave',60616,'USA','IL','Chicago','prattita@hawk.iit.edu');
+INSERT INTO payment VALUES ('3333','2023-08-05','VISA','3230 S Wells St',60616,'USA','IL','Chicago','jsun39@hawk.iit.edu');
+INSERT INTO payment VALUES ('1122','2020-05-03','MC','3366 Michigan Ave',60616,'USA','IL','Chicago','prattita@hawk.iit.edu');
+INSERT INTO payment VALUES ('1133','2024-05-12','VISA','3366 Michigan Ave',60616,'USA','IL','Chicago','prattita@hawk.iit.edu');
+INSERT INTO payment VALUES ('1144','2030-01-14','VISA','3353 S State Street',60616,'USA','IL','Chicago','prattita@hawk.iit.edu');
+
+airport:
+
+INSERT INTO airport VALUES ('ORD','O''Hare International Airport','US','IL','Chicago');
+
+INSERT INTO airport VALUES ('SFO','San Francisco International Airport','US','CA','San Francisco');
+
+INSERT INTO airport VALUES ('DEN','Denver International Airport','US','CO','Denver');
+
+INSERT INTO airport VALUES ('SEA','Seattle-Tacoma International Airport','US','WA','Seattle');
+
+INSERT INTO airport VALUES ('LAX','Los Angeles International Airport','US','CA','Los Angeles');
+
+INSERT INTO airport VALUES ('PEK','Beijing Capital International Airport','China',NULL,'Beijing');
+
+INSERT INTO airport VALUES ('NRT','Narita International Airport','Japan',NULL,'Narita');
+
+INSERT INTO airport VALUES ('HND','Tokyo Haneda Airport','Japan',NULL,'Tokyo');
+
+INSERT INTO airport VALUES ('HKG','Hong Kong International Airport','Hong Kong',NULL,'Hong Kong');
+
+INSERT INTO airport VALUES ('DXB','Dubai International Airport','UAE',NULL,'Dubai');
+
+INSERT INTO airport VALUES ('SIN','Singapore Changi Airport','Singapore',NULL,'Singapore');
+
+
+
+Airlines:
+
+INSERT INTO airline VALUES ('QR','Qatar Airways','Qatar'),
+
+('SQ','Singapore Airlines','Singapore'),
+
+('NH','All Nippon Airways','Japan'),
+
+('EK','Emirates Airlines','UAE'),
+
+('CX','Cathay Pacific','Hong Kong'),
+
+('HU','Hainan Airlines','China'),
+
+('AA','American Airlines','US'),
+('UA','United Airlines','US')
+
+
+
+
+INSERT INTO flight VALUES ('1','AA','0001','2017-12-1','08:00:00','12:00:00',2130,'ORD','SFO'),
+
+('2','AA','0002','2017-12-1','14:00:00','18:00:00',2130,'ORD','SFO'),
+
+('3','AA','0003','2017-12-1','22:00:00','02:00:00',2130,'ORD','SFO'),
+
+
+('4','AA','0004','2017-12-1','05:00:00','10:00:00',2014,'ORD','LAX'),
+
+('5','AA','0005','2017-12-1','10:00:00','15:00:00',2014,'ORD','LAX'),
+
+('6','AA','0006','2017-12-1','17:00:00','22:00:00',2014,'ORD','LAX'),
+
+
+('7','AA','0007','2017-12-2','22:00:00','02:00:00',2130,'ORD','SFO'),
+
+('8','AA','0008','2017-12-2','22:00:00','02:00:00',2130,'ORD','SFO'),
+
+('9','AA','0009','2017-12-2','22:00:00','02:00:00',2130,'ORD','SFO'),
+
+
+('10','AA','0010','2017-12-2','07:00:00','12:00:00',2130,'ORD','SFO'),
+
+('11','AA','0011','2017-12-2','13:00:00','17:00:00',2130,'ORD','SFO'),
+
+('12','AA','0012','2017-12-2','23:00:00','03:00:00',2130,'ORD','SFO')
+
+
+
+
+—————————————————————————FIRST DEMO———————————————————————————————————————————
+
+………………
+from Chicago ORD to Beijing PEK, on date 2017-12-10……..
+
+
+INSERT INTO flight VALUES
+(100,'AA','0000','2017-12-10','09:00:00','23:00:00',6585,'ORD','PEK'),
+
+(101,'AA','0001','2017-12-10','18:00:00','08:00:00',6585,'ORD','PEK'),
+
+(102,'UA','0000','2017-12-10','12:00:00','02:00:00',6585,'ORD','PEK'),
+
+(103,'UA','0001','2017-12-10','22:00:00','12:00:00',6585,'ORD','PEK')
+
+
+
+—————————————————————————————————————SECOND DEMO (1 stop flights) —————————————————————————————————————
+
+…………………………………
+from Chicago ORD to LAX to PEK on date 2017-12-10………………………………….
+
+
+INSERT INTO flight VALUES 
+('110','AA','0010','2017-12-10','2017-12-10 03:30:00','2017-12-10 08:30:00',2014,'ORD','LAX'),
+
+('111','AA','0011','2017-12-10','2017-12-10 15:22:00','2017-12-10 20:35:00',2014,'ORD','LAX'),
+
+('112','UA','0005','2017-12-10','2017-12-10 08:10:00','2017-12-10 13:15:00',2014,'ORD','LAX'),
+
+('113','UA','0006','2017-12-10','2017-12-10 20:40:00','2017-12-11 01:30:00',2014,'ORD','LAX'),
+
+('114','AA','0012','2017-12-10','2017-12-10 22:15:00','2017-12-11 03:15:00',2014,'ORD','LAX'),
+
+
+('120','AA','0013','2017-12-10','2017-12-10 23:00:00','2017-12-11 12:00:00',6248,'LAX','PEK'),
+
+('121','HU','0000','2017-12-10','2017-12-10 22:30:00','2017-12-11 11:30:00',6248,'LAX','PEK'),
+
+('122','HU','0001','2017-12-11','2017-12-11 10:10:00','2017-12-11 23:15:00',6248,'LAX','PEK')
+
+
+
+
+
+
+
+
+
+
+
+ALTER TABLE flight DROP departuretime;
+
+ALTER TABLE flight DROP arrivaltime;
+
+ALTER TABLE flight ADD COLUMN departureTime timestamp;
+
+ALTER TABLE flight ADD COLUMN arrivalTime timestamp;
+
+ALTER TABLE flight DROP miles;
+
+ALTER TABLE flight ADD COLUMN miles int NOT NULL;
+
+ALTER TABLE flight DROP IATAfrom;
+
+ALTER TABLE flight DROP IATAto;
+
+ALTER TABLE flight ADD COLUMN IATAfrom char(3) REFERENCES airport;
+
+ALTER TABLE flight ADD COLUMN IATAto char(3) REFERENCES airport;
+
+
+-----NEW----
+INSERT INTO flight values ('130','AA','0015','2017-12-10','2017-12-10 11:00:00','2017-12-10 15:45:00','1854','ORD','SFO'),
+('131','UA','0016','2017-12-10','2017-12-10 17:00:00', '2017-12-11 04:48:00','5180','SFO','HND'),
+('132','NH','0017','2017-12-11','2017-12-11 10:00:00','2017-12-11 12:30:00','1212','HND','PEK')
+
+
+INSERT INTO price VALUES (110,'Business',430,10),
+(110,'Economy',330,50),
+(111,'Business',480,12),
+(111,'Economy',380,100),
+(112,'Business',486,12),
+(112,'Economy',386,160),
+(113,'Business',456,8),
+(113,'Economy',356,60),
+(114,'Business',438,10),
+(114,'Economy',338,50),
+(120,'Business',1158,16),
+(120,'Economy',958,250),
+(121,'FirstClass',2889,10),
+(121,'Business',1589,20),
+(121,'Economy',889,200),
+(122,'FirstClass',2610,10),
+(122,'Business',1310,16),
+(122,'Economy',810,160),
+(130,'Business',461,20),
+(130,'Economy',361,170),
+(131,'Business',1547,20),
+(131,'Economy',1147,300),
+(132,'FirstClass',2046,10),
+(132,'Business',1578,16),
+(132,'Economy',999,200),
+(140,'Business',2143,24),
+(140,'Economy',1543,250)
